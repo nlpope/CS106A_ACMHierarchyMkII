@@ -20,18 +20,15 @@ public class CS106A_ACMHierarchyMkII extends GraphicsProgram
 	
 	public void run()
 	{ 
-		//create hierarchyBox = new HierarchyBox()...
-		//hierarchyBox.createChildren();
+		GPoint pt = new GPoint(0,0);
+		HierarchyBox programParent = new HierarchyBox(ACMClassEnums.PROGRAM, pt);
+		
+		programParent.createChildren(
+				ACMClassEnums.GRAPHICS_PROGRAM,
+				ACMClassEnums.CONSOLE_PROGRAM,
+				ACMClassEnums.DIALOG_PROGRAM
+		);
 	}
-	
-	
-	
-	
-	
-	
-	
-	
-	
 	
 	
 	/*
