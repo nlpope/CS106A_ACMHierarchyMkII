@@ -43,8 +43,15 @@ public class HierarchyBox extends GraphicsProgram
 	}
 	
 	
+	public void createParent(ACMClassEnums parent)
+	{
+		//ref top anchor
+	}
+	
+	
 	public void createChildren(ACMClassEnums... children)
 	{
+		//ref bottom anchor
 		if (children.length == 0) { return; }
 		int i = this.children.length;
 		for(ACMClassEnums child : children) {
