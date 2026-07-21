@@ -3,29 +3,44 @@ import acm.graphics.*;
 
 public class HierarchyBox extends GraphicsProgram
 {
-	private static final int BOX_WIDTH = 30;
-	private static final int BOX_HEIGHT = 15;
-	private static final int PADDING = 20;
+	/*
+	problem of not appearing on screen resolved w making
+	frame and label below public
+	 * */
+	public static final int BOX_WIDTH = 30;
+	public static final int BOX_HEIGHT = 15;
+	public static final int PADDING = 20;
 	private ACMClassEnums[] children = {};
-	private GRect frame;
+	public GRect frame;
 	public GLabel label;
 	private boolean hasAParent = false;
 	
-	public HierarchyBox(ACMClassEnums classType, GPoint atPoint)
+	//public HierarchyBox(ACMClassEnums classType, GPoint atPoint)
+	public HierarchyBox(ACMClassEnums classType, double x, double y)
 	{
-		//this.classType = classType;
-		this.label = new GLabel(
-				classType.name,
-				atPoint.getX() + BOX_WIDTH / 3,
-				atPoint.getY() + BOX_HEIGHT / 3
-		);
-		
+		println("mandatory constructor working");
 		this.frame = new GRect(
-				atPoint.getX(), 
-				atPoint.getY(),
+				x,
+				y,
+				//atPoint.getX(), 
+				//atPoint.getY(),
 				BOX_WIDTH,
 				BOX_HEIGHT
 		);
+		
+		this.label = new GLabel(
+				classType.name,
+				x + BOX_WIDTH / 3,
+				y + BOX_HEIGHT / 3
+				//atPoint.getX() + BOX_WIDTH / 3,
+				//atPoint.getY() + BOX_HEIGHT / 3
+		);
+		
+		//add(frame);
+		
+		
+		
+		//where am i adding this to the screen here or caller/main?
 	}
 	
 	
@@ -52,7 +67,8 @@ public class HierarchyBox extends GraphicsProgram
 	{
 		if (children.length == 0) { return; }
 		//in case you want to append children to existing array
-		int i = this.children.length;
+		//int i = this.children.length;
+		int i = 0;
 		for(ACMClassEnums child : children) {
 			this.children[i] = child;
 			i++;
