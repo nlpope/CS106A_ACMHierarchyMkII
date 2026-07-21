@@ -7,18 +7,13 @@ public class HierarchyBox extends GraphicsProgram
 	private static final int BOX_HEIGHT = 15;
 	private static final int PADDING = 20;
 	private ACMClassEnums[] children = {};
-	//private ACMClassEnums classType;
 	private GRect frame;
-	private GPoint bottomAnchorPoint;
-	private GPoint topAnchorPoint;
 	public GLabel label;
 	private boolean hasAParent = false;
-	private boolean hasChildren = false;
 	
 	public HierarchyBox(ACMClassEnums classType, GPoint atPoint)
 	{
 		//this.classType = classType;
-		this.parentBoxFrameLocation = atPoint;
 		this.label = new GLabel(
 				classType.name,
 				atPoint.getX() + BOX_WIDTH / 3,
@@ -31,16 +26,6 @@ public class HierarchyBox extends GraphicsProgram
 				BOX_WIDTH,
 				BOX_HEIGHT
 		);
-		
-		this.bottomAnchorPoint = new GPoint(
-				frame.getX() + BOX_WIDTH / 2,
-				frame.getY() + BOX_HEIGHT
-		);
-		
-		this.topAnchorPoint = new GPoint(
-				frame.getX() + BOX_WIDTH /2,
-				frame.getY()
-		);
 	}
 	
 	
@@ -51,10 +36,10 @@ public class HierarchyBox extends GraphicsProgram
 		double y = frame.getY() - BOX_HEIGHT - PADDING;
 		GRect parentBox = new GRect(x,y,BOX_WIDTH, BOX_HEIGHT);
 		
-		double x1 = (frame.getX() + BOX_WIDTH) / 2;
+		double x1 = frame.getX() + BOX_WIDTH / 2;
 		double y1 = frame.getY();
 		double x2 = (parentBox.getX() + BOX_WIDTH) / 2;
-		double y2 = parentBox.getY() + BOX_HEIGHT + PADDING;
+		double y2 = parentBox.getY() + BOX_HEIGHT;
 		GLine anchorLine = new GLine(x1,y1,x2,y2);
 		
 		add(parentBox);
@@ -72,45 +57,24 @@ public class HierarchyBox extends GraphicsProgram
 			this.children[i] = child;
 			i++;
 		}
-		this.hasChildren = true;
 		
 		double startPointX = (frame.getX() - PADDING - BOX_WIDTH) * -(this.children.length / 2);
-		
-		for (int i = 1; i < this.children.length; i++){
-			double x = frame.getX() + (PADDING * i) + BOX_WIDTH;
+		for (int j = 0; j < this.children.length; j++){
+			double x;
 			double y = frame.getY() + BOX_HEIGHT + PADDING;
+			if (j == 0) { x = startPointX; }
+			else if (j % 2 == 0) { x = startPointX + ((PADDING + BOX_WIDTH) * j); }
+			else { x = startPointX - ((PADDING + BOX_WIDTH) * j); }
 			GRect childBox = new GRect(x,y,BOX_WIDTH,BOX_HEIGHT);
+			
+			double x1 = (childBox.getX() + BOX_WIDTH) / 2;
+			double y1 = childBox.getY();
+			double x2= frame.getX() + BOX_WIDTH / 2;
+			double y2 = frame.getY() + BOX_HEIGHT;
+			GLine anchorLine= new GLine(x1,y1,x2,y2);
 			
 			add(childBox);
 			add(anchorLine);
-		}
-		/*
-		for (ACMClassEnums child : this.children) {
-			
-			double x = (frame.getX() - PADDING - BOX_WIDTH);
-			double y = frame.getY() + BOX_HEIGHT + PADDING;
-			GRect childBox = new GRect(x,y,BOX_WIDTH,BOX_HEIGHT);
-			
-			add(childBox);
-			add(anchorLine);
-		}
-		*/
-		
-		
-		for (int i = 0; i < children.length; i++){
-			//if it's not empty and more children are added after some previous entry
-			//look first for existing slots in array
-			
-			
-			
-			
-			HierarchyBox childBox = new HierarchyBox(children[i],pt);
-			
-			GLine childLine = new GLine(0,0,1,1);
-			
-			
-			add(childBox);
-			add(childLine);
 		}
 	}
 }
