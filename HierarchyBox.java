@@ -35,6 +35,11 @@ public class HierarchyBox extends GraphicsProgram
 				frame.getX() + BOX_WIDTH / 2,
 				frame.getY() + BOX_HEIGHT
 		);
+		
+		this.topAnchorPoint = new GPoint(
+				frame.getX() + BOX_WIDTH /2,
+				frame.getY()
+		);
 	}
 	
 	

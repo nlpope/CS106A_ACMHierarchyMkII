@@ -20,7 +20,9 @@ public class CS106A_ACMHierarchyMkII extends GraphicsProgram
 	
 	public void run()
 	{ 
-		GPoint pt = new GPoint(0,0);
+		double x = getWidth() / 2;
+		double y = getHeight() / 2;
+		GPoint pt = new GPoint(x,y);
 		HierarchyBox programParent = new HierarchyBox(ACMClassEnums.PROGRAM, pt);
 		
 		programParent.createChildren(
