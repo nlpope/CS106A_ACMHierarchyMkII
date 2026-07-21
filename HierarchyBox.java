@@ -8,11 +8,12 @@ public class HierarchyBox extends GraphicsProgram
 	private static final int PADDING = 20;
 	private ACMClassEnums[] children = {};
 	//private ACMClassEnums classType;
-	private GPoint parentBoxFrameLocation;
 	private GRect frame;
 	private GPoint bottomAnchorPoint;
 	private GPoint topAnchorPoint;
 	public GLabel label;
+	private boolean hasAParent = false;
+	private boolean hasChildren = false;
 	
 	public HierarchyBox(ACMClassEnums classType, GPoint atPoint)
 	{
@@ -45,35 +46,55 @@ public class HierarchyBox extends GraphicsProgram
 	
 	public void createParent(ACMClassEnums parent)
 	{
-		//ref top anchor
+		if (hasAParent) { return; }
+		double x = frame.getX();
+		double y = frame.getY() - BOX_HEIGHT - PADDING;
+		GRect parentBox = new GRect(x,y,BOX_WIDTH, BOX_HEIGHT);
+		
+		double x1 = (frame.getX() + BOX_WIDTH) / 2;
+		double y1 = frame.getY();
+		double x2 = (parentBox.getX() + BOX_WIDTH) / 2;
+		double y2 = parentBox.getY() + BOX_HEIGHT + PADDING;
+		GLine anchorLine = new GLine(x1,y1,x2,y2);
+		
+		add(parentBox);
+		add(anchorLine);
+		hasAParent = true;
 	}
 	
 	
 	public void createChildren(ACMClassEnums... children)
 	{
-		//ref bottom anchor
 		if (children.length == 0) { return; }
+		//in case you want to append children to existing array
 		int i = this.children.length;
 		for(ACMClassEnums child : children) {
 			this.children[i] = child;
 			i++;
 		}
+		this.hasChildren = true;
 		
-		int spacingDivisor = this.children.length;
-		//create the shape
-		for (ACMClassEnums child : this.children) {
-			//what am i persisting? the acmclassenums in an array
-			//but what if I reboot, are the boxes getting drawn....
-			//yeah cause the main program will always call createChildren
-			//...not the user/client
-			//how are the points persisted?
-			//well og parent box gets a point passed to it
-			//...then its children are drawn d(that)
+		double startPointX = (frame.getX() - PADDING - BOX_WIDTH) * -(this.children.length / 2);
+		
+		for (int i = 1; i < this.children.length; i++){
+			double x = frame.getX() + (PADDING * i) + BOX_WIDTH;
+			double y = frame.getY() + BOX_HEIGHT + PADDING;
+			GRect childBox = new GRect(x,y,BOX_WIDTH,BOX_HEIGHT);
 			
-			double x = parentBoxFrameLocation.getX();
-			double y = parentBoxFrameLocation.getY() + BOX_HEIGHT + PADDING;
-			GPoint pt = new GPoint(x,y);
+			add(childBox);
+			add(anchorLine);
 		}
+		/*
+		for (ACMClassEnums child : this.children) {
+			
+			double x = (frame.getX() - PADDING - BOX_WIDTH);
+			double y = frame.getY() + BOX_HEIGHT + PADDING;
+			GRect childBox = new GRect(x,y,BOX_WIDTH,BOX_HEIGHT);
+			
+			add(childBox);
+			add(anchorLine);
+		}
+		*/
 		
 		
 		for (int i = 0; i < children.length; i++){
@@ -90,7 +111,6 @@ public class HierarchyBox extends GraphicsProgram
 			
 			add(childBox);
 			add(childLine);
-			this.children[i] = childBox;
 		}
 	}
 }
