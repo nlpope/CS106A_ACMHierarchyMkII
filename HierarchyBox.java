@@ -10,7 +10,7 @@ public class HierarchyBox extends GraphicsProgram
 	public static final int BOX_WIDTH = 30;
 	public static final int BOX_HEIGHT = 15;
 	public static final int PADDING = 20;
-	private ACMClassEnums[] children = {};
+	public ACMClassEnums[] children = new ACMClassEnums[3];
 	public GRect frame;
 	public GLabel label;
 	private boolean hasAParent = false;
@@ -35,8 +35,6 @@ public class HierarchyBox extends GraphicsProgram
 				//atPoint.getX() + BOX_WIDTH / 3,
 				//atPoint.getY() + BOX_HEIGHT / 3
 		);
-		
-		//add(frame);
 		
 		
 		

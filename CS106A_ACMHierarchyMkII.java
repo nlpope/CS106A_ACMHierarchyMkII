@@ -4,7 +4,7 @@
  * This Java program draws a partial version of the 
  * acm.program class hierarchy diagram. ACM stands for 
  * Association for Computing Machinery; It's where most
- * the methods I work with come from.
+ * java methods come from.
  * 
  */
 
